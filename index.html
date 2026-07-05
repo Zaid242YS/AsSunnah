@@ -1,0 +1,1116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Workbook for Practicing the Sunnah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --ink:#1f2937;
+    --secondary:#4b5563;
+    --muted:#9ca3af;
+    --hairline:#e5e7eb;
+    --panel:#f9fafb;
+    --accent:#92400e;
+    --accent-deep:#6b3410;
+    --accent-tint:#f5ede4;
+    --gold:#b8863b;
+    --font-display:'Amiri', 'Georgia', serif;
+    --font-body:'Inter', -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--panel);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+
+  /* ---------- WEAVE MOTIF (signature element) ---------- */
+  .weave{
+    display:inline-block;
+    width:34px;height:34px;
+    opacity:0.9;
+  }
+  .weave-row{
+    display:flex;gap:6px;align-items:center;
+  }
+  .weave-line{
+    height:2px;flex:1;
+    background:repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 14px);
+    opacity:.55;
+  }
+
+  /* ---------- APP SHELL ---------- */
+  .app{
+    display:flex;
+    min-height:100vh;
+  }
+  .sidebar{
+    width:272px;
+    flex-shrink:0;
+    background:var(--white);
+    border-right:1px solid var(--hairline);
+    padding:22px 16px 20px;
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+  }
+  .brand{
+    display:flex;flex-direction:column;gap:4px;
+    padding:6px 10px 18px;
+    border-bottom:1px solid var(--hairline);
+    margin-bottom:14px;
+  }
+  .brand .bismillah{
+    font-family:var(--font-display);
+    font-size:20px;
+    color:var(--accent);
+    direction:rtl;
+  }
+  .brand .name{
+    font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--ink);
+  }
+  .brand .sub{
+    font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;
+  }
+  .navgroup{margin-bottom:16px;}
+  .navgroup .glabel{
+    font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);padding:0 10px;margin-bottom:6px;
+  }
+  .navlink{
+    display:flex;align-items:center;gap:9px;
+    padding:8px 10px;border-radius:8px;
+    font-size:13px;font-weight:500;color:var(--secondary);
+    text-decoration:none;cursor:pointer;
+    transition:background .15s, color .15s;
+  }
+  .navlink:hover{background:var(--accent-tint);color:var(--accent-deep);}
+  .navlink.active{background:var(--accent);color:var(--white);}
+  .navlink .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6;flex-shrink:0;}
+
+  .progress-block{
+    margin-top:12px;padding:12px 10px;background:var(--accent-tint);border-radius:10px;
+  }
+  .progress-block .plabel{font-size:10.5px;font-weight:700;color:var(--accent-deep);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;}
+  .progress-bar-track{height:7px;background:#e9dcc9;border-radius:4px;overflow:hidden;}
+  .progress-bar-fill{height:100%;background:var(--accent);width:0%;transition:width .4s ease;}
+  .progress-pct{font-size:11px;color:var(--secondary);margin-top:5px;}
+
+  .sidebar-actions{margin-top:14px;display:flex;flex-direction:column;gap:6px;}
+  .btn{
+    font-family:var(--font-body);
+    border:1px solid var(--hairline);background:var(--white);
+    color:var(--ink);font-size:12.5px;font-weight:600;
+    padding:8px 10px;border-radius:8px;cursor:pointer;text-align:left;
+    display:flex;align-items:center;gap:8px;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent-deep);}
+  .btn.primary{background:var(--accent);color:var(--white);border-color:var(--accent);}
+  .btn.primary:hover{background:var(--accent-deep);}
+
+  /* ---------- MAIN ---------- */
+  .main{flex:1;min-width:0;}
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    padding:60px 70px 70px;
+    border-bottom:1px solid var(--hairline);
+    scroll-margin-top:20px;
+    background:var(--white);
+  }
+  .page:last-child{border-bottom:none;}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:10px;
+  }
+  h1.page-title{
+    font-family:var(--font-display);
+    font-size:38px;font-weight:700;margin:0 0 6px;color:var(--ink);
+  }
+  .page-underline{width:80px;height:3px;background:var(--accent);border-radius:2px;margin:10px 0 22px;}
+  p.lede{font-size:15px;color:var(--secondary);max-width:760px;line-height:1.65;}
+
+  .footer-strip{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10.5px;color:var(--muted);margin-top:44px;padding-top:14px;border-top:1px solid var(--hairline);
+    letter-spacing:.03em;
+  }
+
+  /* ---------- COVER ---------- */
+  #cover{
+    background:linear-gradient(160deg, var(--accent) 0%, var(--accent-deep) 100%);
+    color:var(--white);padding:0;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  }
+  #cover .frame{
+    position:absolute;inset:34px;border:1.5px solid rgba(255,255,255,.45);border-radius:4px;pointer-events:none;
+  }
+  #cover .frame::before,#cover .frame::after{
+    content:'';position:absolute;width:26px;height:26px;border:1.5px solid rgba(255,255,255,.7);
+  }
+  #cover .frame::before{top:-1.5px;left:-1.5px;border-right:none;border-bottom:none;}
+  #cover .frame::after{bottom:-1.5px;right:-1.5px;border-left:none;border-top:none;}
+  #cover .cover-inner{position:relative;z-index:2;text-align:center;max-width:760px;padding:40px;}
+  #cover .cover-bismillah{font-family:var(--font-display);font-size:30px;direction:rtl;margin-bottom:22px;opacity:.95;}
+  #cover .cover-title{font-family:var(--font-display);font-size:56px;line-height:1.15;font-weight:700;margin:0 0 18px;}
+  #cover .cover-sub{font-size:16px;font-weight:400;color:rgba(255,255,255,.88);max-width:520px;margin:0 auto 34px;line-height:1.6;}
+  #cover .cover-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--white);color:var(--accent-deep);font-weight:700;font-size:13.5px;
+    padding:12px 26px;border-radius:30px;text-decoration:none;letter-spacing:.03em;
+    box-shadow:0 8px 24px rgba(0,0,0,.18);
+  }
+  #cover .cover-brand{margin-top:46px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+
+  /* ---------- TITLE PAGE ---------- */
+  #titlepage{text-align:center;padding-top:110px;}
+  #titlepage .tp-title{font-family:var(--font-display);font-size:32px;margin-bottom:8px;}
+  #titlepage .tp-sub{color:var(--secondary);font-size:14px;margin-bottom:40px;}
+  #titlepage .tp-meta{font-size:12px;color:var(--muted);line-height:2;max-width:480px;margin:0 auto;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:22px 0;}
+
+  /* ---------- INDEX ---------- */
+  .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;}
+  .toc-card{
+    display:flex;align-items:center;gap:14px;
+    border:1px solid var(--hairline);border-radius:12px;padding:14px 16px;
+    text-decoration:none;color:var(--ink);cursor:pointer;background:var(--white);
+    transition:border-color .15s, transform .15s;
+  }
+  .toc-card:hover{border-color:var(--accent);transform:translateX(2px);}
+  .toc-num{
+    font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--accent);
+    width:34px;height:34px;border-radius:50%;background:var(--accent-tint);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .toc-text .t-title{font-size:13.5px;font-weight:600;}
+  .toc-text .t-sub{font-size:11.5px;color:var(--muted);}
+
+  /* ---------- CALLOUT / TIP BOX ---------- */
+  .callout{
+    background:var(--accent-tint);border-left:3px solid var(--accent);
+    border-radius:10px;padding:18px 22px;margin:20px 0;
+  }
+  .callout .c-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px;}
+  .callout ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink);line-height:1.8;}
+
+  /* ---------- WORKSHEET ---------- */
+  .ws-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:6px;}
+  .ws-badge{
+    background:var(--accent);color:var(--white);font-family:var(--font-display);font-weight:700;
+    font-size:16px;border-radius:10px;padding:8px 13px;flex-shrink:0;
+  }
+  .ws-intro{font-size:13.5px;color:var(--secondary);line-height:1.6;margin:12px 0 26px;max-width:800px;}
+  .prompt-block{margin-bottom:22px;}
+  .prompt-q{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+  .prompt-q .qmark{color:var(--accent);margin-right:6px;}
+  textarea.field{
+    width:100%;border:1px solid var(--hairline);border-radius:8px;
+    background:
+      repeating-linear-gradient(var(--white) 0 27px, var(--hairline) 27px 28px);
+    background-position:0 6px;
+    font-family:var(--font-body);font-size:13.5px;color:var(--ink);
+    padding:10px 14px;line-height:28px;resize:vertical;
+  }
+  textarea.field:focus{outline:none;border-color:var(--accent);}
+  input.field-line{
+    width:100%;border:none;border-bottom:1.5px solid var(--hairline);
+    background:transparent;font-family:var(--font-body);font-size:13.5px;color:var(--ink);
+    padding:8px 4px;
+  }
+  input.field-line:focus{outline:none;border-color:var(--accent);}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .ws-footer-hint{
+    font-family:var(--font-display);font-style:italic;font-size:13px;color:var(--accent-deep);
+    margin-top:8px;padding-top:14px;border-top:1px dashed var(--hairline);
+  }
+
+  /* checkbox */
+  .check-row{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13.5px;}
+  .check-row input[type=checkbox]{
+    width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;cursor:pointer;
+  }
+  .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 26px;}
+
+  /* scale 1-10 */
+  .scale-row{margin:14px 0 20px;}
+  .scale-row .sq{font-size:13.5px;font-weight:600;margin-bottom:8px;}
+  .scale-track{display:flex;gap:6px;}
+  .scale-opt{
+    flex:1;text-align:center;padding:7px 0;border:1px solid var(--hairline);
+    border-radius:6px;font-size:11.5px;cursor:pointer;color:var(--secondary);
+  }
+  .scale-opt input{display:none;}
+  .scale-opt:has(input:checked){background:var(--accent);color:var(--white);border-color:var(--accent);}
+
+  /* tracker grid */
+  .tracker-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;}
+  .tracker-table th{
+    background:var(--accent-tint);color:var(--accent-deep);font-weight:700;padding:9px 6px;
+    text-align:left;border:1px solid var(--hairline);font-size:11px;text-transform:uppercase;letter-spacing:.04em;
+  }
+  .tracker-table td{border:1px solid var(--hairline);padding:8px 6px;text-align:center;}
+  .tracker-table td.label-cell{text-align:left;font-weight:600;color:var(--ink);}
+  .tracker-table input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;}
+
+  /* section subhead */
+  .subhead{
+    font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);margin:34px 0 4px;display:flex;align-items:center;gap:10px;
+  }
+  .subhead::after{content:'';flex:1;height:1px;background:var(--hairline);}
+
+  /* journaling page */
+  .journal-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;gap:20px;}
+  .journal-prompt{font-family:var(--font-display);font-size:19px;color:var(--accent-deep);max-width:640px;line-height:1.4;}
+  .journal-date{font-size:12px;color:var(--muted);white-space:nowrap;}
+  .journal-date input{border:none;border-bottom:1px solid var(--hairline);background:transparent;font-size:12px;width:120px;}
+
+  /* framework diagram */
+  .framework-box{border:1px solid var(--hairline);border-radius:12px;padding:24px;background:var(--panel);margin:18px 0;}
+  .clock-wrap{display:flex;gap:30px;align-items:center;flex-wrap:wrap;}
+  .clock-legend{flex:1;min-width:260px;}
+  .clock-legend .cl-row{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:12.5px;}
+  .clock-legend .cl-dot{width:9px;height:9px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+
+  /* case-study-like example card */
+  .example-card{border:1px solid var(--hairline);border-radius:12px;padding:20px 22px;margin-bottom:16px;background:var(--white);}
+  .example-card .ename{font-weight:700;font-size:14px;color:var(--accent-deep);margin-bottom:4px;}
+  .example-card .erole{font-size:11.5px;color:var(--muted);margin-bottom:10px;}
+  .example-card p{font-size:13px;color:var(--secondary);line-height:1.6;margin:6px 0;}
+  .example-card b{color:var(--ink);}
+
+  .quiz-score-band{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;}
+  .band{flex:1;min-width:180px;border:1px solid var(--hairline);border-radius:10px;padding:14px 16px;}
+  .band .brange{font-weight:700;color:var(--accent);font-size:13px;margin-bottom:4px;}
+  .band p{font-size:12px;color:var(--secondary);margin:0;line-height:1.5;}
+
+  .disclaimer{font-size:11px;color:var(--muted);line-height:1.7;max-width:720px;margin-top:26px;}
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    .sidebar,.no-print{display:none !important;}
+    .app{display:block;}
+    .page{
+      border:none;page-break-after:always;padding:34px 40px;max-width:none;
+      min-height:0;
+    }
+    #cover{min-height:0;padding:60px 20px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    textarea.field{background-image:repeating-linear-gradient(var(--white) 0 27px, var(--hairline) 27px 28px)!important;}
+    body{background:var(--white);}
+    @page{size:landscape;margin:0.4in;}
+  }
+
+  @media (max-width:900px){
+    .app{flex-direction:column;}
+    .sidebar{position:relative;width:100%;height:auto;}
+    .page{padding:40px 24px;}
+    .toc-grid{grid-template-columns:1fr;}
+    .two-col{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <nav class="sidebar no-print">
+    <div class="brand">
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="name">Practicing the Sunnah</div>
+      <div class="sub">BMPA · Creed-to-Commerce™</div>
+    </div>
+
+    <div class="navgroup">
+      <div class="glabel">Start</div>
+      <a class="navlink" data-target="cover"><span class="dot"></span>Cover</a>
+      <a class="navlink" data-target="titlepage"><span class="dot"></span>Title &amp; Copyright</a>
+      <a class="navlink" data-target="index"><span class="dot"></span>Index</a>
+      <a class="navlink" data-target="welcome"><span class="dot"></span>Welcome</a>
+    </div>
+
+    <div class="navgroup">
+      <div class="glabel">Assess</div>
+      <a class="navlink" data-target="assessment"><span class="dot"></span>Self-Assessment</a>
+    </div>
+
+    <div class="navgroup">
+      <div class="glabel">Practice — Worksheets</div>
+      <a class="navlink" data-target="ws1"><span class="dot"></span>01 Niyyah</a>
+      <a class="navlink" data-target="ws2"><span class="dot"></span>02 Speech</a>
+      <a class="navlink" data-target="ws3"><span class="dot"></span>03 Salam &amp; Community</a>
+      <a class="navlink" data-target="ws4"><span class="dot"></span>04 Eating &amp; Gratitude</a>
+      <a class="navlink" data-target="ws5"><span class="dot"></span>05 Sleep &amp; Rising</a>
+      <a class="navlink" data-target="ws6"><span class="dot"></span>06 Anger &amp; Sabr</a>
+      <a class="navlink" data-target="ws7"><span class="dot"></span>07 Dress &amp; Cleanliness</a>
+      <a class="navlink" data-target="ws8"><span class="dot"></span>08 Dealings &amp; Trust</a>
+      <a class="navlink" data-target="ws9"><span class="dot"></span>09 Dhikr &amp; Du'a</a>
+      <a class="navlink" data-target="ws10"><span class="dot"></span>10 The Prophet's ﷺ Day</a>
+    </div>
+
+    <div class="navgroup">
+      <div class="glabel">Reflect &amp; Build</div>
+      <a class="navlink" data-target="reflection"><span class="dot"></span>Reflection Prompts</a>
+      <a class="navlink" data-target="journal"><span class="dot"></span>Journaling Pages</a>
+      <a class="navlink" data-target="frameworks"><span class="dot"></span>Frameworks &amp; Templates</a>
+      <a class="navlink" data-target="checkins"><span class="dot"></span>Weekly Check-Ins</a>
+    </div>
+
+    <div class="navgroup">
+      <div class="glabel">Grow</div>
+      <a class="navlink" data-target="review"><span class="dot"></span>Final Review</a>
+      <a class="navlink" data-target="bonus"><span class="dot"></span>Bonus Resources</a>
+    </div>
+
+    <div class="progress-block">
+      <div class="plabel">Your Progress</div>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <div class="progress-pct" id="progressPct">0% complete</div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="btn primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+      <button class="btn" id="resetBtn">↺ Clear all my answers</button>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main" id="main">
+
+    <!-- COVER -->
+    <section class="page" id="cover">
+      <div class="frame"></div>
+      <div class="cover-inner">
+        <div class="cover-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h1 class="cover-title">My Workbook for<br>Practicing the Sunnah</h1>
+        <p class="cover-sub">A practical, page-by-page framework for rebuilding your mindset on the manners and daily habits of the Prophet ﷺ — one worksheet, one habit, one week at a time.</p>
+        <a class="cover-cta" data-target="index">Begin the Workbook →</a>
+        <div class="cover-brand">The Balanced Middle Path Academy · Creed-to-Commerce™</div>
+      </div>
+    </section>
+
+    <!-- TITLE / COPYRIGHT -->
+    <section class="page" id="titlepage">
+      <div class="tp-title">My Workbook for Practicing the Sunnah</div>
+      <div class="tp-sub">A Practical Framework for Shaping Mindset Through the Manners of Ahlus Sunnah wal Jama'ah</div>
+      <div class="tp-meta">
+        © 2026 The Balanced Middle Path Academy, LLC (BMPA). All rights reserved.<br>
+        Creed-to-Commerce™ is a proprietary methodology of BMPA.<br><br>
+        <span style="color:var(--secondary);">This workbook is an educational and self-reflection tool only. It is not a fatwa, not a substitute
+        for study with a qualified scholar, and not exhaustive of the Sunnah. Please verify matters of fiqh
+        and 'aqidah with your local scholars and trusted sources of knowledge.</span>
+      </div>
+    </section>
+
+    <!-- INDEX -->
+    <section class="page" id="index">
+      <div class="eyebrow">Contents</div>
+      <h1 class="page-title">Where You're Headed</h1>
+      <div class="page-underline"></div>
+      <p class="lede">Every card below is clickable. Jump ahead, or work through the workbook in order — it is built as a sequence, each worksheet resting on the one before it.</p>
+      <div class="toc-grid">
+        <a class="toc-card" data-target="welcome"><span class="toc-num">1</span><span class="toc-text"><div class="t-title">Welcome &amp; How to Use</div><div class="t-sub">Orientation</div></span></a>
+        <a class="toc-card" data-target="assessment"><span class="toc-num">2</span><span class="toc-text"><div class="t-title">Self-Assessment</div><div class="t-sub">Where you stand today</div></span></a>
+        <a class="toc-card" data-target="ws1"><span class="toc-num">3</span><span class="toc-text"><div class="t-title">Worksheet 01 — Niyyah</div><div class="t-sub">Intention &amp; goal-setting</div></span></a>
+        <a class="toc-card" data-target="ws2"><span class="toc-num">4</span><span class="toc-text"><div class="t-title">Worksheet 02 — Speech</div><div class="t-sub">Guarding the tongue</div></span></a>
+        <a class="toc-card" data-target="ws3"><span class="toc-num">5</span><span class="toc-text"><div class="t-title">Worksheet 03 — Salam &amp; Community</div><div class="t-sub">Greeting &amp; connection</div></span></a>
+        <a class="toc-card" data-target="ws4"><span class="toc-num">6</span><span class="toc-text"><div class="t-title">Worksheet 04 — Eating &amp; Gratitude</div><div class="t-sub">Sunnah of the table</div></span></a>
+        <a class="toc-card" data-target="ws5"><span class="toc-num">7</span><span class="toc-text"><div class="t-title">Worksheet 05 — Sleep &amp; Rising</div><div class="t-sub">The edges of your day</div></span></a>
+        <a class="toc-card" data-target="ws6"><span class="toc-num">8</span><span class="toc-text"><div class="t-title">Worksheet 06 — Anger &amp; Sabr</div><div class="t-sub">Emotional regulation</div></span></a>
+        <a class="toc-card" data-target="ws7"><span class="toc-num">9</span><span class="toc-text"><div class="t-title">Worksheet 07 — Dress &amp; Cleanliness</div><div class="t-sub">Outward reflecting inward</div></span></a>
+        <a class="toc-card" data-target="ws8"><span class="toc-num">10</span><span class="toc-text"><div class="t-title">Worksheet 08 — Dealings &amp; Trust</div><div class="t-sub">Amanah in people &amp; money</div></span></a>
+        <a class="toc-card" data-target="ws9"><span class="toc-num">11</span><span class="toc-text"><div class="t-title">Worksheet 09 — Dhikr &amp; Du'a</div><div class="t-sub">Remembrance woven through the day</div></span></a>
+        <a class="toc-card" data-target="ws10"><span class="toc-num">12</span><span class="toc-text"><div class="t-title">Worksheet 10 — The Prophet's ﷺ Day</div><div class="t-sub">Rhythm &amp; time</div></span></a>
+        <a class="toc-card" data-target="reflection"><span class="toc-num">13</span><span class="toc-text"><div class="t-title">Reflection Prompts</div><div class="t-sub">Looking inward &amp; forward</div></span></a>
+        <a class="toc-card" data-target="journal"><span class="toc-num">14</span><span class="toc-text"><div class="t-title">Journaling Pages</div><div class="t-sub">Free-write space</div></span></a>
+        <a class="toc-card" data-target="frameworks"><span class="toc-num">15</span><span class="toc-text"><div class="t-title">Frameworks &amp; Templates</div><div class="t-sub">Reusable tools</div></span></a>
+        <a class="toc-card" data-target="checkins"><span class="toc-num">16</span><span class="toc-text"><div class="t-title">Weekly Check-Ins</div><div class="t-sub">Four weeks of tracking</div></span></a>
+        <a class="toc-card" data-target="review"><span class="toc-num">17</span><span class="toc-text"><div class="t-title">Final Review &amp; Next Steps</div><div class="t-sub">Your 30-day continuation</div></span></a>
+        <a class="toc-card" data-target="bonus"><span class="toc-num">18</span><span class="toc-text"><div class="t-title">Bonus Resources</div><div class="t-sub">Where to go deeper</div></span></a>
+      </div>
+    </section>
+
+    <!-- WELCOME -->
+    <section class="page" id="welcome">
+      <div class="eyebrow">Orientation</div>
+      <h1 class="page-title">Welcome to Your Practice</h1>
+      <div class="page-underline"></div>
+      <p class="lede">
+        You already know the Sunnah exists as a body of knowledge — hundreds of narrations, rulings, and etiquettes.
+        What's harder is letting it reshape how you actually think: how you speak when you're tired, how you eat when
+        you're alone, how you greet someone you don't particularly like. That gap — between knowing and becoming —
+        is exactly what this workbook is built to close.
+      </p>
+      <p class="lede">
+        This is not a book of fiqh rulings, and it will not try to be comprehensive. It takes ten everyday domains of
+        Prophetic manners, gives each one a single worksheet, and asks you to be specific: which habit, starting when,
+        measured how. You'll assess where you stand, work through the ten worksheets in sequence, reflect, journal,
+        and check in on yourself weekly for a month.
+      </p>
+      <div class="callout">
+        <div class="c-label">Quick-Start</div>
+        <ul>
+          <li>Work through the Self-Assessment first — it tells you which worksheets to slow down on.</li>
+          <li>Do one worksheet a day, or one every few days. Don't rush a mindset shift.</li>
+          <li>Every text box in this workbook saves automatically on your own device as you type.</li>
+          <li>Use the Print button any time you want a paper or PDF copy to write on by hand.</li>
+        </ul>
+      </div>
+      <div class="disclaimer">This workbook draws on well-known, widely taught etiquettes of the Sunnah for reflection purposes.
+      It is intentionally general rather than a source of religious rulings — for anything you are unsure of, ask a scholar you trust.</div>
+    </section>
+
+    <!-- SELF ASSESSMENT -->
+    <section class="page" id="assessment">
+      <div class="eyebrow">Where You Stand</div>
+      <h1 class="page-title">Self-Assessment</h1>
+      <div class="page-underline"></div>
+      <p class="lede">Rate yourself honestly on each area, 1 (rarely) to 10 (consistently, without thinking about it). There's no score to perform for — this page is just for you.</p>
+
+      <div id="scaleWrap"></div>
+
+      <div class="quiz-score-band">
+        <div class="band"><div class="brange">10–30</div><p>You're at the very beginning of intentional practice. Start with Worksheets 01, 02, and 05 — intention, speech, and your sleep rhythm move the needle fastest.</p></div>
+        <div class="band"><div class="brange">31–60</div><p>You have real habits in place but they're inconsistent under pressure. Focus on Worksheets 06 and 08 — anger and dealings with others reveal where the gap still lives.</p></div>
+        <div class="band"><div class="brange">61–80</div><p>Your foundation is strong. Use this workbook to tighten specific habits and build the weekly check-in rhythm so you don't quietly slip.</p></div>
+        <div class="band"><div class="brange">81–100</div><p>You're living most of this already. Your work now is teaching it — use the case studies and frameworks to mentor someone else through their own ten worksheets.</p></div>
+      </div>
+
+      <div class="prompt-block" style="margin-top:26px;">
+        <div class="prompt-q"><span class="qmark">✏️</span>Which single area, if it changed, would change everything else the fastest?</div>
+        <textarea class="field" id="a_priority" rows="3"></textarea>
+      </div>
+    </section>
+
+    <!-- WORKSHEET TEMPLATE GENERATOR TARGET (static, hand-authored below) -->
+
+    <!-- WS1 NIYYAH -->
+    <section class="page" id="ws1">
+      <div class="ws-header">
+        <span class="ws-badge">01</span>
+        <div>
+          <div class="eyebrow">Practice</div>
+          <h1 class="page-title" style="font-size:30px;">Niyyah — The Sunnah of Intention</h1>
+        </div>
+      </div>
+      <div class="page-underline"></div>
+      <p class="ws-intro">The Prophet ﷺ taught that actions are judged by their intentions. Before any habit can become a mindset, the "why" underneath it has to be honest and clear. This worksheet turns your intentions into something you can actually check yourself against.</p>
+
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">1.</span>What is one habit from the Sunnah you want to build over the coming month, in plain words?</div>
+        <input class="field-line" id="ws1_1">
+      </div>
+      <div class="two-col">
+        <div class="prompt-block">
+          <div class="prompt-q"><span class="qmark">2.</span>What's your honest current intention behind wanting this habit?</div>
+          <textarea class="field" id="ws1_2" rows="3"></textarea>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-q"><span class="qmark">3.</span>What would it look like if the intention were purely for the sake of Allah, stripped of wanting to be seen or praised?</div>
+          <textarea class="field" id="ws1_3" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">4.</span>Name one mixed motive you notice creeping in (comparison, image, guilt) and how you'll catch yourself when it shows up.</div>
+        <textarea class="field" id="ws1_4" rows="3"></textarea>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">5.</span>Write your intention as a short renewable statement you can silently repeat before you act (e.g. "I do this seeking You alone.")</div>
+        <input class="field-line" id="ws1_5">
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">6.</span>By when will you check back on whether this intention held up? Pick a real date.</div>
+        <input class="field-line" id="ws1_6" placeholder="By when?">
+      </div>
+      <div class="ws-footer-hint">"Actions are but by intentions, and every person will have only what they intended."</div>
+    </section>
+
+    <!-- WS2 SPEECH -->
+    <section class="page" id="ws2">
+      <div class="ws-header">
+        <span class="ws-badge">02</span>
+        <div><div class="eyebrow">Practice</div><h1 class="page-title" style="font-size:30px;">Guarding the Tongue</h1></div>
+      </div>
+      <div class="page-underline"></div>
+      <p class="ws-intro">The Sunnah repeatedly ties faith to speech: saying what is good or staying silent. This worksheet audits your actual words this week, not your intentions about them.</p>
+
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">1.</span>Recall one conversation this week you wish you'd handled differently. What did you say?</div>
+        <textarea class="field" id="ws2_1" rows="3"></textarea>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">2.</span>What would "good speech or silence" have looked like in that exact moment?</div>
+        <textarea class="field" id="ws2_2" rows="3"></textarea>
+      </div>
+      <div class="check-grid">
+        <label class="check-row"><input type="checkbox" id="ws2_c1"> I gossiped or spoke about someone absent this week</label>
+        <label class="check-row"><input type="checkbox" id="ws2_c2"> I exaggerated a story to make it more interesting</label>
+        <label class="check-row"><input type="checkbox" id="ws2_c3"> I interrupted or spoke over someone</label>
+        <label class="check-row"><input type="checkbox" id="ws2_c4"> I said something I couldn't take back</label>
+        <label class="check-row"><input type="checkbox" id="ws2_c5"> I chose silence when speaking would have caused harm</label>
+        <label class="check-row"><input type="checkbox" id="ws2_c6"> I complimented or thanked someone sincerely</label>
+      </div>
+      <div class="prompt-block" style="margin-top:18px;">
+        <div class="prompt-q"><span class="qmark">3.</span>Which one checked box above needs your attention most this month, and what's your specific plan to catch it before it leaves your mouth?</div>
+        <textarea class="field" id="ws2_3" rows="3"></textarea>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">4.</span>Who is one person you'll deliberately speak more gently to this week?</div>
+        <input class="field-line" id="ws2_4">
+      </div>
+      <div class="ws-footer-hint">"Whoever believes in Allah and the Last Day should speak good or remain silent."</div>
+    </section>
+
+    <!-- WS3 SALAM -->
+    <section class="page" id="ws3">
+      <div class="ws-header">
+        <span class="ws-badge">03</span>
+        <div><div class="eyebrow">Practice</div><h1 class="page-title" style="font-size:30px;">Salam &amp; Community</h1></div>
+      </div>
+      <div class="page-underline"></div>
+      <p class="ws-intro">Spreading the greeting of peace, smiling, and visiting one another were treated by the Prophet ﷺ as acts that literally build faith and love between people. This worksheet maps your actual circle.</p>
+
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">1.</span>List three people you interact with regularly but rarely greet warmly (family, coworkers, neighbours).</div>
+        <input class="field-line" id="ws3_1" placeholder="1.">
+        <input class="field-line" id="ws3_1b" style="margin-top:8px;" placeholder="2.">
+        <input class="field-line" id="ws3_1c" style="margin-top:8px;" placeholder="3.">
+      </div>
+      <div class="two-col">
+        <div class="prompt-block">
+          <div class="prompt-q"><span class="qmark">2.</span>Who is someone you've lost touch with that a short visit or message would genuinely mean something to?</div>
+          <input class="field-line" id="ws3_2">
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-q"><span class="qmark">3.</span>What's stopping you from reaching out — pride, awkwardness, or just habit?</div>
+          <input class="field-line" id="ws3_3">
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">4.</span>Describe one moment this week you could deliberately smile at or greet someone you'd normally walk past.</div>
+        <textarea class="field" id="ws3_4" rows="3"></textarea>
+      </div>
+      <div class="ws-footer-hint">"You will not enter Paradise until you believe, and you will not believe until you love one another. Shall I tell you of something that if you did it, you would love one another? Spread the greeting of peace between you."</div>
+    </section>
+
+    <!-- WS4 EATING -->
+    <section class="page" id="ws4">
+      <div class="ws-header">
+        <span class="ws-badge">04</span>
+        <div><div class="eyebrow">Practice</div><h1 class="page-title" style="font-size:30px;">Eating &amp; Gratitude</h1></div>
+      </div>
+      <div class="page-underline"></div>
+      <p class="ws-intro">Eating with awareness — beginning with the name of Allah, eating from what's in front of you, not overfilling the stomach — was how the Prophet ﷺ turned a daily necessity into a repeated act of gratitude.</p>
+
+      <div class="check-grid">
+        <label class="check-row"><input type="checkbox" id="ws4_c1"> I usually say Bismillah before eating</label>
+        <label class="check-row"><input type="checkbox" id="ws4_c2"> I eat mindlessly while distracted (phone, TV)</label>
+        <label class="check-row"><input type="checkbox" id="ws4_c3"> I stop before feeling overly full</label>
+        <label class="check-row"><input type="checkbox" id="ws4_c4"> I waste food regularly</label>
+        <label class="check-row"><input type="checkbox" id="ws4_c5"> I express thanks after a meal, out loud or silently</label>
+        <label class="check-row"><input type="checkbox" id="ws4_c6"> I eat standing up or rushed most days</label>
+      </div>
+      <div class="prompt-block" style="margin-top:18px;">
+        <div class="prompt-q"><span class="qmark">1.</span>Pick your one worst eating habit from above. What's the real trigger behind it (stress, boredom, time pressure)?</div>
+        <textarea class="field" id="ws4_1" rows="3"></textarea>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">2.</span>Design a small, doable version of the Sunnah practice you'll attach to your very next meal.</div>
+        <textarea class="field" id="ws4_2" rows="3"></textarea>
+      </div>
+      <div class="ws-footer-hint">"The stomach is filled with a third for food, a third for drink, and a third for breath."</div>
+    </section>
+
+    <!-- WS5 SLEEP -->
+    <section class="page" id="ws5">
+      <div class="ws-header">
+        <span class="ws-badge">05</span>
+        <div><div class="eyebrow">Practice</div><h1 class="page-title" style="font-size:30px;">Sleep &amp; Rising</h1></div>
+      </div>
+      <div class="page-underline"></div>
+      <p class="ws-intro">How you close and open your day sets the tone for everything between. Sleeping early, remembering Allah before sleep, and rising for the pre-dawn hours were central to the Prophet's ﷺ rhythm.</p>
+
+      <div class="two-col">
+        <div class="prompt-block">
+          <div class="prompt-q"><span class="qmark">1.</span>What time do you actually fall asleep most nights, honestly?</div>
+          <input class="field-line" id="ws5_1">
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-q"><span class="qmark">2.</span>What's the last thing you do before sleep — scrolling, reading, du'a, something else?</div>
+          <input class="field-line" id="ws5_2">
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">3.</span>Name one screen or habit you'll trade out for a moment of remembrance in the ten minutes before sleep.</div>
+        <textarea class="field" id="ws5_3" rows="3"></textarea>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">4.</span>What would it take, realistically, for you to be awake — even briefly — in the last third of the night this week?</div>
+        <textarea class="field" id="ws5_4" rows="3"></textarea>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">5.</span>What's the very first thing you'll do upon waking, before reaching for your phone?</div>
+        <input class="field-line" id="ws5_5">
+      </div>
+      <div class="ws-footer-hint">"O Allah, in Your name I die and I live."</div>
+    </section>
+
+    <!-- WS6 ANGER -->
+    <section class="page" id="ws6">
+      <div class="ws-header">
+        <span class="ws-badge">06</span>
+        <div><div class="eyebrow">Practice</div><h1 class="page-title" style="font-size:30px;">Anger &amp; Sabr</h1></div>
+      </div>
+      <div class="page-underline"></div>
+      <p class="ws-intro">"Do not become angry" was the Prophet's ﷺ repeated advice to a man who asked for one piece of counsel. This worksheet builds you a real circuit-breaker for the next time anger rises.</p>
+
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">1.</span>Describe the last time you lost your composure. What physically happens to you right before you snap (clenched jaw, raised voice, heat in your face)?</div>
+        <textarea class="field" id="ws6_1" rows="3"></textarea>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">2.</span>What is your specific, physical circuit-breaker going to be — changing position, seeking refuge, leaving the room, wudu?</div>
+        <textarea class="field" id="ws6_2" rows="3"></textarea>
+      </div>
+      <div class="two-col">
+        <div class="prompt-block">
+          <div class="prompt-q"><span class="qmark">3.</span>Who is most often on the other side of your anger?</div>
+          <input class="field-line" id="ws6_3">
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-q"><span class="qmark">4.</span>What do they need from you instead, in that exact moment?</div>
+          <input class="field-line" id="ws6_4">
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">5.</span>Where in your life right now does sabr (patience) feel hardest to hold onto — not anger, but a longer, quieter test?</div>
+        <textarea class="field" id="ws6_5" rows="3"></textarea>
+      </div>
+      <div class="ws-footer-hint">"The strong one is not the one who overcomes people through his strength, but the one who controls himself while in anger."</div>
+    </section>
+
+    <!-- WS7 DRESS -->
+    <section class="page" id="ws7">
+      <div class="ws-header">
+        <span class="ws-badge">07</span>
+        <div><div class="eyebrow">Practice</div><h1 class="page-title" style="font-size:30px;">Dress &amp; Cleanliness</h1></div>
+      </div>
+      <div class="page-underline"></div>
+      <p class="ws-intro">Cleanliness, modesty, and dressing with dignity without extravagance were part of how the Prophet ﷺ carried himself daily — an outward discipline meant to reflect an inward one.</p>
+
+      <div class="check-grid">
+        <label class="check-row"><input type="checkbox" id="ws7_c1"> My daily wudu/ghusl routine is consistent</label>
+        <label class="check-row"><input type="checkbox" id="ws7_c2"> My wardrobe reflects modesty I'm comfortable standing behind</label>
+        <label class="check-row"><input type="checkbox" id="ws7_c3"> I dress for how others will see me more than for what's right</label>
+        <label class="check-row"><input type="checkbox" id="ws7_c4"> I keep my living and work space genuinely clean</label>
+        <label class="check-row"><input type="checkbox" id="ws7_c5"> I use the right hand / right foot habits without thinking</label>
+        <label class="check-row"><input type="checkbox" id="ws7_c6"> My grooming feels neglected some weeks</label>
+      </div>
+      <div class="prompt-block" style="margin-top:18px;">
+        <div class="prompt-q"><span class="qmark">1.</span>Where does your outward presentation not yet match how you want to be seen inwardly?</div>
+        <textarea class="field" id="ws7_1" rows="3"></textarea>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">2.</span>One concrete, doable change to your routine this week.</div>
+        <input class="field-line" id="ws7_2">
+      </div>
+      <div class="ws-footer-hint">"Cleanliness is half of faith."</div>
+    </section>
+
+    <!-- WS8 DEALINGS -->
+    <section class="page" id="ws8">
+      <div class="ws-header">
+        <span class="ws-badge">08</span>
+        <div><div class="eyebrow">Practice</div><h1 class="page-title" style="font-size:30px;">Dealings &amp; Trust (Amanah)</h1></div>
+      </div>
+      <div class="page-underline"></div>
+      <p class="ws-intro">Honesty in trade, keeping promises, returning what's borrowed, and being fair even to those who can't check your work — this is where mindset meets money and people at the same time.</p>
+
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">1.</span>Name one promise, debt, deadline, or borrowed item you currently owe someone and haven't resolved.</div>
+        <textarea class="field" id="ws8_1" rows="3"></textarea>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">2.</span>In your work or business, where are you tempted to cut a corner because "no one would know"?</div>
+        <textarea class="field" id="ws8_2" rows="3"></textarea>
+      </div>
+      <div class="two-col">
+        <div class="prompt-block">
+          <div class="prompt-q"><span class="qmark">3.</span>Who trusts you with something right now that you haven't fully lived up to?</div>
+          <input class="field-line" id="ws8_3">
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-q"><span class="qmark">4.</span>What's the very next honest action you'll take toward that person?</div>
+          <input class="field-line" id="ws8_4">
+        </div>
+      </div>
+      <div class="ws-footer-hint">"The signs of a hypocrite are three: when he speaks he lies, when he promises he breaks it, and when he is entrusted he betrays."</div>
+    </section>
+
+    <!-- WS9 DHIKR -->
+    <section class="page" id="ws9">
+      <div class="ws-header">
+        <span class="ws-badge">09</span>
+        <div><div class="eyebrow">Practice</div><h1 class="page-title" style="font-size:30px;">Dhikr &amp; Du'a</h1></div>
+      </div>
+      <div class="page-underline"></div>
+      <p class="ws-intro">The Prophet ﷺ had a remembrance for almost every ordinary moment — entering a home, leaving it, seeing difficulty, feeling ease. This worksheet threads remembrance back into your actual day, not an extra ritual bolted on top of it.</p>
+
+      <table class="tracker-table" style="margin-bottom:22px;">
+        <tr><th>Moment of the day</th><th>Currently remember?</th><th>Will start this week?</th></tr>
+        <tr><td class="label-cell">Waking up</td><td><input type="checkbox" id="ws9_a1"></td><td><input type="checkbox" id="ws9_a2"></td></tr>
+        <tr><td class="label-cell">Leaving the house</td><td><input type="checkbox" id="ws9_b1"></td><td><input type="checkbox" id="ws9_b2"></td></tr>
+        <tr><td class="label-cell">Before eating</td><td><input type="checkbox" id="ws9_c1"></td><td><input type="checkbox" id="ws9_c2"></td></tr>
+        <tr><td class="label-cell">Facing a hard moment</td><td><input type="checkbox" id="ws9_d1"></td><td><input type="checkbox" id="ws9_d2"></td></tr>
+        <tr><td class="label-cell">Before sleeping</td><td><input type="checkbox" id="ws9_e1"></td><td><input type="checkbox" id="ws9_e2"></td></tr>
+      </table>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">1.</span>Write one du'a, in your own words, for what you're currently carrying.</div>
+        <textarea class="field" id="ws9_1" rows="4"></textarea>
+      </div>
+      <div class="ws-footer-hint">"The example of the one who remembers his Lord and the one who does not is like that of the living and the dead."</div>
+    </section>
+
+    <!-- WS10 PROPHET'S DAY -->
+    <section class="page" id="ws10">
+      <div class="ws-header">
+        <span class="ws-badge">10</span>
+        <div><div class="eyebrow">Practice</div><h1 class="page-title" style="font-size:30px;">The Prophet's ﷺ Rhythm of Time</h1></div>
+      </div>
+      <div class="page-underline"></div>
+      <p class="ws-intro">A day built around the five prayers naturally divides into blocks for worship, family, work, and rest. This worksheet maps your real day against that rhythm.</p>
+
+      <div class="framework-box">
+        <div class="clock-wrap">
+          <svg width="220" height="220" viewBox="0 0 220 220">
+            <circle cx="110" cy="110" r="100" fill="none" stroke="#e5e7eb" stroke-width="2"/>
+            <circle cx="110" cy="110" r="100" fill="none" stroke="#92400e" stroke-width="8" stroke-dasharray="16 14" stroke-linecap="round"/>
+            <circle cx="110" cy="110" r="6" fill="#92400e"/>
+            <text x="110" y="20" text-anchor="middle" font-size="11" fill="#4b5563" font-family="Inter">Fajr</text>
+            <text x="205" y="90" text-anchor="middle" font-size="11" fill="#4b5563" font-family="Inter">Dhuhr</text>
+            <text x="190" y="180" text-anchor="middle" font-size="11" fill="#4b5563" font-family="Inter">'Asr</text>
+            <text x="35" y="195" text-anchor="middle" font-size="11" fill="#4b5563" font-family="Inter">Maghrib</text>
+            <text x="14" y="90" text-anchor="middle" font-size="11" fill="#4b5563" font-family="Inter">'Isha</text>
+          </svg>
+          <div class="clock-legend">
+            <div class="cl-row"><span class="cl-dot" style="background:#92400e"></span><div><b>Before Fajr–Fajr:</b> quiet, worship, planning the day before it starts.</div></div>
+            <div class="cl-row"><span class="cl-dot" style="background:#b8863b"></span><div><b>Fajr–Dhuhr:</b> the most productive, protected work block of the day.</div></div>
+            <div class="cl-row"><span class="cl-dot" style="background:#6b3410"></span><div><b>Dhuhr–'Asr:</b> a natural checkpoint; adjust the afternoon here.</div></div>
+            <div class="cl-row"><span class="cl-dot" style="background:#9ca3af"></span><div><b>'Asr–Maghrib:</b> family, community, closing the workday.</div></div>
+            <div class="cl-row"><span class="cl-dot" style="background:#4b5563"></span><div><b>Maghrib–'Isha–sleep:</b> reflection, family, winding down deliberately.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">1.</span>Which of these five blocks is currently the most chaotic or ignored in your actual schedule?</div>
+        <input class="field-line" id="ws10_1">
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-q"><span class="qmark">2.</span>Redesign that one block. What goes in it now?</div>
+        <textarea class="field" id="ws10_2" rows="3"></textarea>
+      </div>
+      <div class="ws-footer-hint">Structure your day around the prayers, and the rest tends to fall into place around them — not the other way around.</div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section class="page" id="reflection">
+      <div class="eyebrow">Reflect</div>
+      <h1 class="page-title">Reflection Prompts</h1>
+      <div class="page-underline"></div>
+      <p class="lede">Slower, deeper questions than the worksheets. Give each one real space — there's no wrong length of answer.</p>
+
+      <div class="subhead">Looking Inward</div>
+      <div class="prompt-block"><div class="prompt-q">1. What part of the Sunnah did you use to practice easily as a child or new Muslim, and quietly stopped?</div><textarea class="field" id="r1" rows="3"></textarea></div>
+      <div class="prompt-block"><div class="prompt-q">2. Where is there a gap between how "practicing" you appear to others and how consistent you actually are in private?</div><textarea class="field" id="r2" rows="3"></textarea></div>
+      <div class="prompt-block"><div class="prompt-q">3. What excuse do you reach for most often when you skip a habit you know is good for you?</div><textarea class="field" id="r3" rows="3"></textarea></div>
+      <div class="prompt-block"><div class="prompt-q">4. Which of the ten worksheets was hardest to be honest in? Why do you think that is?</div><textarea class="field" id="r4" rows="3"></textarea></div>
+
+      <div class="subhead">Looking Forward</div>
+      <div class="prompt-block"><div class="prompt-q">5. If someone lived exactly one year the way you're planning to live this year, what would visibly be different about them?</div><textarea class="field" id="r5" rows="3"></textarea></div>
+      <div class="prompt-block"><div class="prompt-q">6. Who is one person you'd like to be a good example to, and what would they need to see from you?</div><textarea class="field" id="r6" rows="3"></textarea></div>
+      <div class="prompt-block"><div class="prompt-q">7. What's one thing you're willing to give up to make room for consistent practice?</div><textarea class="field" id="r7" rows="3"></textarea></div>
+      <div class="prompt-block"><div class="prompt-q">8. Write a short letter to yourself, to be read in 30 days.</div><textarea class="field" id="r8" rows="5"></textarea></div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section class="page" id="journal">
+      <div class="eyebrow">Free Write</div>
+      <h1 class="page-title">Journaling Pages</h1>
+      <div class="page-underline"></div>
+      <p class="lede">No structure here beyond a starting line. Write until you're done.</p>
+
+      <div class="journal-top"><div class="journal-prompt">1. Today, practicing the Sunnah felt like...</div><div class="journal-date">Date: <input id="j1d"></div></div>
+      <textarea class="field" id="j1" rows="6" style="margin-bottom:26px;"></textarea>
+
+      <div class="journal-top"><div class="journal-prompt">2. A moment this week I caught myself acting on old habits, not new ones...</div><div class="journal-date">Date: <input id="j2d"></div></div>
+      <textarea class="field" id="j2" rows="6" style="margin-bottom:26px;"></textarea>
+
+      <div class="journal-top"><div class="journal-prompt">3. Something someone did for me that I want to remember to be grateful for...</div><div class="journal-date">Date: <input id="j3d"></div></div>
+      <textarea class="field" id="j3" rows="6" style="margin-bottom:26px;"></textarea>
+
+      <div class="journal-top"><div class="journal-prompt">4. What I'm carrying right now that I haven't said out loud to anyone...</div><div class="journal-date">Date: <input id="j4d"></div></div>
+      <textarea class="field" id="j4" rows="6" style="margin-bottom:26px;"></textarea>
+
+      <div class="journal-top"><div class="journal-prompt">5. Free write — whatever is actually on your mind today.</div><div class="journal-date">Date: <input id="j5d"></div></div>
+      <textarea class="field" id="j5" rows="8"></textarea>
+    </section>
+
+    <!-- FRAMEWORKS -->
+    <section class="page" id="frameworks">
+      <div class="eyebrow">Build</div>
+      <h1 class="page-title">Frameworks &amp; Templates</h1>
+      <div class="page-underline"></div>
+      <p class="lede">Three reusable tools you can return to long after finishing this workbook.</p>
+
+      <div class="subhead">Framework 1 — The Daily Sunnah Habit Tracker</div>
+      <p style="font-size:13px;color:var(--secondary);max-width:760px;">Pick five habits from the worksheets above. Track them daily for one week. The goal isn't a perfect row — it's noticing your own pattern.</p>
+      <table class="tracker-table">
+        <tr><th>Habit</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr>
+        <tr><td class="label-cell"><input class="field-line" id="fw1_h1" style="border:none;padding:2px;"></td><td><input type="checkbox" id="fw1_1_1"></td><td><input type="checkbox" id="fw1_1_2"></td><td><input type="checkbox" id="fw1_1_3"></td><td><input type="checkbox" id="fw1_1_4"></td><td><input type="checkbox" id="fw1_1_5"></td><td><input type="checkbox" id="fw1_1_6"></td><td><input type="checkbox" id="fw1_1_7"></td></tr>
+        <tr><td class="label-cell"><input class="field-line" id="fw1_h2" style="border:none;padding:2px;"></td><td><input type="checkbox" id="fw1_2_1"></td><td><input type="checkbox" id="fw1_2_2"></td><td><input type="checkbox" id="fw1_2_3"></td><td><input type="checkbox" id="fw1_2_4"></td><td><input type="checkbox" id="fw1_2_5"></td><td><input type="checkbox" id="fw1_2_6"></td><td><input type="checkbox" id="fw1_2_7"></td></tr>
+        <tr><td class="label-cell"><input class="field-line" id="fw1_h3" style="border:none;padding:2px;"></td><td><input type="checkbox" id="fw1_3_1"></td><td><input type="checkbox" id="fw1_3_2"></td><td><input type="checkbox" id="fw1_3_3"></td><td><input type="checkbox" id="fw1_3_4"></td><td><input type="checkbox" id="fw1_3_5"></td><td><input type="checkbox" id="fw1_3_6"></td><td><input type="checkbox" id="fw1_3_7"></td></tr>
+        <tr><td class="label-cell"><input class="field-line" id="fw1_h4" style="border:none;padding:2px;"></td><td><input type="checkbox" id="fw1_4_1"></td><td><input type="checkbox" id="fw1_4_2"></td><td><input type="checkbox" id="fw1_4_3"></td><td><input type="checkbox" id="fw1_4_4"></td><td><input type="checkbox" id="fw1_4_5"></td><td><input type="checkbox" id="fw1_4_6"></td><td><input type="checkbox" id="fw1_4_7"></td></tr>
+        <tr><td class="label-cell"><input class="field-line" id="fw1_h5" style="border:none;padding:2px;"></td><td><input type="checkbox" id="fw1_5_1"></td><td><input type="checkbox" id="fw1_5_2"></td><td><input type="checkbox" id="fw1_5_3"></td><td><input type="checkbox" id="fw1_5_4"></td><td><input type="checkbox" id="fw1_5_5"></td><td><input type="checkbox" id="fw1_5_6"></td><td><input type="checkbox" id="fw1_5_7"></td></tr>
+      </table>
+
+      <div class="subhead">Framework 2 — The "Is This Sunnah-Aligned?" Decision Filter</div>
+      <p style="font-size:13px;color:var(--secondary);max-width:760px;">Before a decision, run it through three quick questions.</p>
+      <div class="two-col">
+        <div class="prompt-block"><div class="prompt-q">Does this bring me closer to Allah or further?</div><input class="field-line" id="fw2_1"></div>
+        <div class="prompt-block"><div class="prompt-q">Would I be comfortable if the Prophet ﷺ could see me do this?</div><input class="field-line" id="fw2_2"></div>
+      </div>
+      <div class="prompt-block"><div class="prompt-q">Is this action rooted in a real need, or in ego, comparison, or impulse?</div><input class="field-line" id="fw2_3"></div>
+
+      <div class="subhead">Framework 3 — The SMART Sunnah Goal Template</div>
+      <div class="framework-box">
+        <div class="two-col">
+          <div class="prompt-block"><div class="prompt-q">Specific — exactly what habit?</div><input class="field-line" id="fw3_1"></div>
+          <div class="prompt-block"><div class="prompt-q">Measurable — how will you know?</div><input class="field-line" id="fw3_2"></div>
+        </div>
+        <div class="two-col">
+          <div class="prompt-block"><div class="prompt-q">Achievable — smallest realistic version?</div><input class="field-line" id="fw3_3"></div>
+          <div class="prompt-block"><div class="prompt-q">Relevant — which worksheet does this tie to?</div><input class="field-line" id="fw3_4"></div>
+        </div>
+        <div class="prompt-block"><div class="prompt-q">Time-bound — by when will you review it?</div><input class="field-line" id="fw3_5"></div>
+      </div>
+    </section>
+
+    <!-- CHECK-INS -->
+    <section class="page" id="checkins">
+      <div class="eyebrow">Track</div>
+      <h1 class="page-title">Weekly Check-Ins</h1>
+      <div class="page-underline"></div>
+      <p class="lede">Four short check-ins, one per week. Be brief and honest — this is a pulse check, not another essay.</p>
+
+      <div id="checkinBlocks"></div>
+    </section>
+
+    <!-- REVIEW -->
+    <section class="page" id="review">
+      <div class="eyebrow">Grow</div>
+      <h1 class="page-title">Final Review &amp; Next Steps</h1>
+      <div class="page-underline"></div>
+      <p class="lede">Look back across everything you've written in this workbook before answering.</p>
+
+      <div class="prompt-block"><div class="prompt-q">1. Which worksheet created the most noticeable change in how you act, not just how you feel?</div><textarea class="field" id="rv1" rows="3"></textarea></div>
+      <div class="prompt-block"><div class="prompt-q">2. Which habit slipped the most across your four weekly check-ins? What actually got in the way?</div><textarea class="field" id="rv2" rows="3"></textarea></div>
+      <div class="prompt-block"><div class="prompt-q">3. What would you tell someone just starting this workbook, based on what you now know?</div><textarea class="field" id="rv3" rows="3"></textarea></div>
+
+      <div class="subhead">Your Next 30 Days</div>
+      <table class="tracker-table">
+        <tr><th style="width:50%">Focus habit</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr>
+        <tr><td class="label-cell"><input class="field-line" id="nx_h1" style="border:none;padding:2px;"></td><td><input type="checkbox" id="nx_1_1"></td><td><input type="checkbox" id="nx_1_2"></td><td><input type="checkbox" id="nx_1_3"></td><td><input type="checkbox" id="nx_1_4"></td></tr>
+        <tr><td class="label-cell"><input class="field-line" id="nx_h2" style="border:none;padding:2px;"></td><td><input type="checkbox" id="nx_2_1"></td><td><input type="checkbox" id="nx_2_2"></td><td><input type="checkbox" id="nx_2_3"></td><td><input type="checkbox" id="nx_2_4"></td></tr>
+        <tr><td class="label-cell"><input class="field-line" id="nx_h3" style="border:none;padding:2px;"></td><td><input type="checkbox" id="nx_3_1"></td><td><input type="checkbox" id="nx_3_2"></td><td><input type="checkbox" id="nx_3_3"></td><td><input type="checkbox" id="nx_3_4"></td></tr>
+      </table>
+      <div class="prompt-block" style="margin-top:20px;"><div class="prompt-q">Who will you ask to check in on your progress in 30 days?</div><input class="field-line" id="rv4"></div>
+    </section>
+
+    <!-- BONUS -->
+    <section class="page" id="bonus">
+      <div class="eyebrow">Go Deeper</div>
+      <h1 class="page-title">Bonus Resources</h1>
+      <div class="page-underline"></div>
+      <p class="lede">This workbook is a starting scaffold, not a destination. These are directions to keep exploring — always alongside a local teacher or scholar where you can.</p>
+
+      <div class="callout">
+        <div class="c-label">Ways to Go Further</div>
+        <ul>
+          <li>Study a classical collection of Prophetic manners with a teacher, rather than alone — context and correction matter.</li>
+          <li>Join or start a small weekly circle with 2–3 others also working through habit change, and check in on each other.</li>
+          <li>Revisit this workbook every few months — re-take the Self-Assessment and compare your scores honestly.</li>
+          <li>Keep a running list of scholars, teachers, or local classes you trust, and note what you learned from each.</li>
+        </ul>
+      </div>
+
+      <div class="prompt-block">
+        <div class="prompt-q">Your own resource list — books, teachers, classes, podcasts you want to return to:</div>
+        <textarea class="field" id="bonus1" rows="6"></textarea>
+      </div>
+
+      <div class="footer-strip" style="margin-top:50px;">
+        <span>The Balanced Middle Path Academy · Creed-to-Commerce™</span>
+        <span>My Workbook for Practicing the Sunnah</span>
+        <span>— fin —</span>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// ---------- Build Self-Assessment scale rows ----------
+const scaleItems = [
+  ["Intention (Niyyah)","I check my intention before acting, not just after."],
+  ["Speech","I catch myself before gossip, exaggeration, or harsh words."],
+  ["Salam & Community","I greet warmly and stay connected to family and neighbours."],
+  ["Eating & Gratitude","I eat with awareness and give thanks."],
+  ["Sleep & Rising","My sleep and waking rhythm is deliberate, not accidental."],
+  ["Anger & Sabr","I stay composed under pressure and hold patience through hardship."],
+  ["Dress & Cleanliness","My outward presentation is consistent and dignified."],
+  ["Dealings & Trust","I'm honest and reliable in money, time, and promises."],
+  ["Dhikr & Du'a","Remembrance is woven through my ordinary moments, not just formal worship."],
+  ["Time & Rhythm","My day is structured around the five prayers, not fighting against them."]
+];
+const scaleWrap = document.getElementById('scaleWrap');
+scaleItems.forEach((item,i)=>{
+  const row = document.createElement('div');
+  row.className = 'scale-row';
+  let opts = '';
+  for(let n=1;n<=10;n++){
+    opts += `<label class="scale-opt"><input type="radio" name="scale_${i}" id="scale_${i}_${n}" value="${n}">${n}</label>`;
+  }
+  row.innerHTML = `<div class="sq">${item[0]} <span style="font-weight:400;color:var(--secondary);font-size:12px;">— ${item[1]}</span></div><div class="scale-track">${opts}</div>`;
+  scaleWrap.appendChild(row);
+});
+
+// ---------- Build weekly check-in blocks ----------
+const checkinWrap = document.getElementById('checkinBlocks');
+for(let w=1; w<=4; w++){
+  const div = document.createElement('div');
+  div.innerHTML = `
+    <div class="subhead">Week ${w}</div>
+    <div class="two-col">
+      <div class="prompt-block"><div class="prompt-q">One win this week</div><textarea class="field" id="ci${w}_win" rows="2"></textarea></div>
+      <div class="prompt-block"><div class="prompt-q">One lesson learned</div><textarea class="field" id="ci${w}_lesson" rows="2"></textarea></div>
+    </div>
+    <div class="two-col">
+      <div class="prompt-block"><div class="prompt-q">Biggest blocker</div><textarea class="field" id="ci${w}_block" rows="2"></textarea></div>
+      <div class="prompt-block"><div class="prompt-q">Focus for next week</div><textarea class="field" id="ci${w}_focus" rows="2"></textarea></div>
+    </div>`;
+  checkinWrap.appendChild(div);
+}
+
+// ---------- Navigation ----------
+document.querySelectorAll('[data-target]').forEach(el=>{
+  el.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const target = document.getElementById(el.getAttribute('data-target'));
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+const navlinks = document.querySelectorAll('.navlink');
+const sections = Array.from(document.querySelectorAll('.page'));
+function updateActiveNav(){
+  let current = sections[0].id;
+  const scrollPos = window.scrollY + 120;
+  sections.forEach(sec=>{
+    if(sec.offsetTop <= scrollPos) current = sec.id;
+  });
+  navlinks.forEach(l=>l.classList.toggle('active', l.getAttribute('data-target')===current));
+}
+window.addEventListener('scroll', updateActiveNav);
+updateActiveNav();
+
+// ---------- Autosave to localStorage ----------
+const STORAGE_KEY = 'sunnahWorkbookData_v1';
+function getAllFields(){
+  return document.querySelectorAll('textarea[id], input[type=text][id], input:not([type])[id], input[type=checkbox][id], input[type=radio][id]');
+}
+function loadData(){
+  let data = {};
+  try{ data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }catch(e){ data = {}; }
+  getAllFields().forEach(el=>{
+    if(!(el.id in data)) return;
+    if(el.type === 'checkbox' || el.type === 'radio'){
+      el.checked = !!data[el.id];
+    } else {
+      el.value = data[el.id];
+    }
+  });
+  updateProgress();
+}
+function saveField(el){
+  try{
+    let data = {};
+    try{ data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }catch(e){ data = {}; }
+    if(el.type === 'checkbox' || el.type === 'radio'){
+      data[el.id] = el.checked;
+    } else {
+      data[el.id] = el.value;
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }catch(err){
+    // storage unavailable (e.g. opened as a local file in a strict browser) -
+    // typing still works in-session, it just won't persist between visits
+    console.warn('Autosave unavailable:', err);
+  }
+  updateProgress();
+}
+document.addEventListener('input', (e)=>{
+  if(e.target.id) saveField(e.target);
+});
+document.addEventListener('change', (e)=>{
+  if(e.target.id && (e.target.type==='checkbox'||e.target.type==='radio')) saveField(e.target);
+});
+
+function updateProgress(){
+  const fields = Array.from(getAllFields());
+  const relevant = fields.filter(el=> el.type!=='radio' || true); // include radios
+  let filled = 0;
+  let total = 0;
+  const radioGroups = new Set();
+  relevant.forEach(el=>{
+    if(el.type==='radio'){
+      radioGroups.add(el.name);
+    } else {
+      total++;
+      if(el.type==='checkbox'){ if(el.checked) filled++; }
+      else { if(el.value && el.value.trim()!=='') filled++; }
+    }
+  });
+  radioGroups.forEach(name=>{
+    total++;
+    if(document.querySelector(`input[name="${name}"]:checked`)) filled++;
+  });
+  const pct = total ? Math.round((filled/total)*100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '% complete';
+}
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(confirm("This will permanently clear every answer you've written in this workbook on this device. Continue?")){
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(err){ console.warn('Could not clear storage:', err); }
+    getAllFields().forEach(el=>{
+      if(el.type==='checkbox'||el.type==='radio') el.checked=false;
+      else el.value='';
+    });
+    updateProgress();
+  }
+});
+
+loadData();
+</script>
+</body>
+</html>
